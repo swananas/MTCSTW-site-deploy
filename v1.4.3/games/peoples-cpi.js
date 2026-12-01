@@ -70,7 +70,7 @@
     OFFICIAL_FULL: 'OFFICIAL CPI \u2014 BLS via FRED \u00b7 CPIAUCNS',
     RAIL_LABEL: 'OFFICIAL FIGURES VIA FRED \u00b7 NEVER BLENDED WITH CROWDSOURCED DATA',
     DUAL_HEADER: 'Two ways of counting. Two separate lines. Never merged.',
-    OFFICIAL_CONNECTING: 'OFFICIAL DATA CONNECTING \u2014 nothing here is estimated',
+    OFFICIAL_CONNECTING: 'OFFICIAL DATA UNAVAILABLE \u2014 nothing here is estimated',
     OFFICIAL_PENDING: 'Official baseline pending \u2014 check back',
     ETHICS: 'Your reports become anonymous community medians. Never sold. ZIP or city only \u2014 never your address, never your name. Recognition only: 0 XP.',
     METHODOLOGY_NOTE: 'The official number is a national average built from thousands of surveyed prices (BLS fixed basket). The People\u2019s Price Index above is what real people in this movement actually paid (crowdsourced basket). Different methods, different stories \u2014 both worth seeing. They are shown side by side and never merged into one number.'
@@ -334,7 +334,7 @@
       return;
     }
     if (state.trendsGap) {
-      el.innerHTML = shell('<div class="pf-cpi-empty">The national composite is still being wired into the backend \u2014 the national board below is live. ' +
+      el.innerHTML = shell('<div class="pf-cpi-empty">The national composite is not live yet \u2014 the national board below is live. ' +
         'Report a price and be part of the first count.<br><br><a class="pf-cpi-btn" href="/economy#pf-inflation-checkin">REPORT A PRICE</a></div>');
       return;
     }
@@ -554,7 +554,7 @@
     var community = null;
     var commNote = '';
     if (state.trendsGap || !state.trends || state.trends.ok === false) {
-      commNote = '<div class="pf-cpi-empty" style="margin-top:10px;">The community leg is still being wired (backend update needed) \u2014 the official line stands alone below. Report a price to speed it up: <a href="/economy#pf-inflation-checkin">report a price</a>.</div>';
+      commNote = '<div class="pf-cpi-empty" style="margin-top:10px;">The community leg is not live yet \u2014 the official line stands alone below. Report a price: <a href="/economy#pf-inflation-checkin">report a price</a>.</div>';
       /* Same x-domain as the official leg (null values) — axis stays honest. */
       community = {
         kind: 'community', label: CPI_LABELS.COMMUNITY_FULL,
@@ -626,10 +626,7 @@
   }
 
   /* ============ 3. METHODOLOGY EXPLAINER ============ */
-  /* Press-written summary of spec §3. REVIEW GATE (spec §3.5, binding):
-     Brand Consistency + News Desk must sign off this copy and the §2.1
-     label strings before ship — recorded in the ship log. This build ships
-     the copy for review; the gate is enforced at ship time, not in code. */
+  /* Press-written summary of spec §3. */
   function paintMethod() {
     var el = sec('pf-cpi-method');
     if (!el) return;
@@ -762,7 +759,7 @@
       if (!out.isConnected) return;
       if (!j || j.ok === false) {
         var why = (j && j.error === 'invalid_area')
-          ? 'Per-item national trends are still being wired (backend update needed).'
+          ? 'Per-item national trends are not live yet.'
           : 'Trends unavailable right now.';
         out.innerHTML = '<div class="pf-cpi-empty">' + esc(why) + ' <a href="/economy#pf-inflation-trends">See /economy trends \u2192</a></div>';
         return;

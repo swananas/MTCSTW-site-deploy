@@ -159,8 +159,8 @@
     var cards = ORDER.map(function (id) { return byId[id]; }).filter(Boolean);
     var inner;
     if (!live || !cards.length) {
-      inner = '<div class="pf-fred-empty"><h4>OFFICIAL DATA CONNECTING</h4>' +
-        '<p>' + esc((j && j.note) || 'The governing strip appears when the official feed connects. Nothing here is estimated.') + '</p></div>';
+      inner = '<div class="pf-fred-empty"><h4>OFFICIAL DATA UNAVAILABLE</h4>' +
+        '<p>' + esc((j && j.note) || 'Official figures are temporarily unavailable. Nothing here is estimated.') + '</p></div>';
     } else {
       inner = '<div class="pf-gov-grid">' +
         cards.map(function (s) { return cardHtml(F, s); }).join('') + '</div>' +

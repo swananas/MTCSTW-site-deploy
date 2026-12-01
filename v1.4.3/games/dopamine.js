@@ -323,7 +323,7 @@ function render(){
   }
   if(WARM||!ST){
     el.innerHTML='<div class="x-pane"><h4>The forge is warming up</h4>'
-      +'<div class="x-note">Loot crates, streak shields and flash events are being wired into the backend. Your fire is safe &mdash; check back soon.</div></div>'
+      +'<div class="x-note">Loot crates, streak shields and flash events are coming soon. Your fire is safe &mdash; check back soon.</div></div>'
       +'<div class="x-pane"><h4>Session combo</h4><div id="dpComboBox"></div></div>';
     renderCombo();
     return;

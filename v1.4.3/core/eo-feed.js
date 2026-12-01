@@ -10,7 +10,7 @@
    HONESTY (the whole job): every EO fact on a card (number, title, signed
    date, president, source URL) came from the live Federal Register API.
    topic / status / summary are NULL until the News Desk curates them —
-   the card says so out loud ("pending News Desk curation" /
+   the card says so out loud ("summary in preparation" /
    "status pending verification") instead of guessing. The comprehension
    question is generated ONLY from factual card metadata (president,
    signed date, EO number) — never from the missing summary. Distractor
@@ -124,7 +124,7 @@ function cardHTML(eo,idx){
       h+='</div>';
     }
   } else {
-    h+='<p class="eo-pending-sum">Summary pending News Desk curation. Read the full order at the source link below.</p>';
+    h+='<p class="eo-pending-sum">Summary in preparation. Read the full order at the source link below.</p>';
   }
   if(eo.action_link&&safeUrl(eo.action_link)){
     h+='<a class="eo-action" href="'+esc(safeUrl(eo.action_link))+'" target="_blank" rel="noopener">'+esc(eo.action_label||"WHAT YOU CAN DO")+'</a>';
@@ -152,7 +152,7 @@ function render(){
     topics.forEach(function(t){ h+='<button data-tv="'+esc(t)+'" class="'+(STATE.topic===t?"on":"")+'">'+esc(topicLabel(t))+'</button>'; });
     h+='</div>';
   } else {
-    h+='<div class="eo-topics-pending">Topic tags pending News Desk curation.</div>';
+    h+='<div class="eo-topics-pending">Topic tags in preparation.</div>';
   }
   h+='</div><div class="eo-list">';
   var shown=0;
@@ -160,7 +160,7 @@ function render(){
     if(STATE.topic&&e.topic!==STATE.topic) continue;
     if(STATE.status&&e.status!==STATE.status) continue;
     h+=cardHTML(e,i); shown++; }
-  if(!shown) h+='<div class="eo-empty">Nothing under these filters yet. The News Desk is still curating.</div>';
+  if(!shown) h+='<div class="eo-empty">Nothing under these filters yet.</div>';
   h+='</div>';
   h+='<div class="eo-foot">Source: the Federal Register. Statuses and topics are News Desk-verified or marked pending — never guessed.</div>';
   host.innerHTML=h;

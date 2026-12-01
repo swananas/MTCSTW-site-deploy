@@ -1,15 +1,14 @@
 /* games/fred-economy.js  |  PF v1.4.3 | FRED /economy DEEPENING (W4 A4).
    Read-only official-data surfaces on /economy — the flagship comparison
-   surface, deepened (S-05, S-07, S-14, M-01, S-26). All figures come from
+   surface, deepened (S-05, S-07, S-14, M-01, S-26 + S-26 ext-1). All figures come from
    the FRED read rail (?action=fred_fedwatch / fred_housing / fred_wage_gap /
-   fred_sahm / fred_series) + the public price_trends rail (S-14 community
+   fred_sahm / fred_economy&panel=sahm_history / fred_series) + the public price_trends rail (S-14 community
    line). Official vs crowdsourced are NEVER blended: two labeled lines,
    separate methodologies, every number source-stamped.
    ZERO XP: this module shows, grants, and promises no XP — no xpGrant,
    no XP-adjacent mechanics, no staking/betting on figures.
    DESCRIPTIVE ONLY: figures, never predictions. No "what this means"
-   commentary — News Desk owns labels/copy (drafts below are flagged for
-   their review); Psych reviews framing (no doom copy on S-26/M-01).
+   commentary. Framing stays neutral — no doom copy on S-26/M-01.
    HONESTY: SA/NSA chips on every figure; vintage/retrieval stamps; stale
    figures suppressed server-side (never a banner-less stale number);
    no key or no rows -> the honest "connecting" note, never an invented
@@ -18,7 +17,9 @@
    widget when present. Silent no-op everywhere else.
    SVG/DOM charts only — no chart library (page weight budget).
    KILL: ?pf_off=economy-fred (master) or per-section:
-     ?pf_off=fed-watch | housing-context | official-trend | wage-gap | sahm
+     ?pf_off=fed-watch | housing-context | official-trend | wage-gap | sahm | sahm-history
+   (?pf_off=sahm is the master kill for the S-26 gauge + its extensions;
+   sahm-history kills only the ext-1 trigger strip.)
    localStorage pf_disabled_v1='["<silo>"]' also honored (PF.skip). */
 (function () {
   'use strict';
@@ -100,6 +101,10 @@
     '.pf-fe-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#d8d0c0;margin-bottom:6px}',
     '.pf-fe-sw{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}',
     '.pf-fe-ep{font-size:13px;color:#d8d0c0;margin:4px 0}',
+    '.pf-fe-strip{margin:10px 0 4px}',
+    '.pf-fe-tmark{display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:8px 10px;background:#111;border:1px solid #2a2a2a;border-radius:6px}',
+    '.pf-fe-tdot{flex:0 0 auto;width:12px;height:12px;border-radius:50%;margin-top:3px}',
+    '.pf-fe-tmark div:last-child{font-size:13px;color:#d8d0c0;line-height:1.5}',
     '.pf-fe-state{font-weight:900;font-size:15px;letter-spacing:1px;margin:8px 0 4px}',
     '.pf-fe-gauge{position:relative;height:22px;background:#1a1a1a;border:1px solid #3a3a3a;border-radius:4px;margin:10px 0 4px;overflow:hidden}',
     '.pf-fe-bar{position:absolute;left:0;top:0;bottom:0;background:#e8b923}',
@@ -127,9 +132,9 @@
   function emptyHTML(head, body) {
     return '<div class="pf-fe-empty"><h4>' + esc(head) + '</h4><p>' + esc(body) + '</p></div>';
   }
-  var EMPTY_HEAD = 'OFFICIAL DATA CONNECTING';
-  var EMPTY_BODY = 'The official feed is being wired to live FRED figures. ' +
-    'Nothing here is estimated or seeded — the numbers appear the moment the feed is connected.';
+  var EMPTY_HEAD = 'OFFICIAL DATA UNAVAILABLE';
+  var EMPTY_BODY = 'Official figures are temporarily unavailable. ' +
+    'Nothing here is estimated or seeded — check back soon.';
   function stampHTML(c, extra) {
     /* Source stamp: series title, SA/NSA, retrieval date, FRED link. */
     if (!c) return '';
@@ -146,6 +151,15 @@
   }
   function chip(sa) {
     return sa ? '<span class="pf-fe-chip">' + esc(sa) + '</span>' : '';
+  }
+
+  /* 'YYYY-MM' -> 'MMM YYYY' (trigger strip periods) */
+  function fmtYm(ym) {
+    try {
+      var m = parseInt(String(ym).slice(5, 7), 10);
+      if (m >= 1 && m <= 12) return MONTHS[m - 1] + ' ' + String(ym).slice(0, 4);
+    } catch (e) {}
+    return String(ym || '');
   }
 
   /* ---------- SVG two-line chart (no library) ---------- */
@@ -244,7 +258,7 @@
           '<span class="pf-fe-val">' + valHTML + '</span></div>';
       }
       var h = '<div class="pf-fe-grid">';
-      /* Card 1: core vs headline gap. News Desk owns final label copy. */
+      /* Card 1: core vs headline gap. */
       var gapLine = j.gap_pp != null
         ? '<div class="pf-fe-gap">Gap: ' + esc(j.gap_label || '') + '</div>'
         : '<div class="pf-fe-note">Gap unavailable — one of the two gauges is stale or pending.</div>';
@@ -271,7 +285,7 @@
     if (PF.skip('housing-context')) return;
     var sec = document.createElement('div');
     sec.innerHTML = sectionShell('HOUSING — THE HEAVYWEIGHT', 'Why housing moves the index',
-      'Shelter is the biggest slice of the CPI basket. News Desk owns final copy.');
+      'Shelter is the biggest slice of the CPI basket.');
     root.appendChild(sec);
     var body = sec.querySelector('.pf-fe-body');
     api('fred_housing', {}, function (j) {
@@ -292,7 +306,7 @@
           '<span style="font-size:11px;color:#8a8271;">' + esc(c.period_label || '') + '</span></span>' +
           '<span class="pf-fe-val">' + esc(c.yoy_label || '') + '</span></div>';
       }
-      /* Shelter-weight explainer — News Desk owns final copy; kept factual. */
+      /* Shelter-weight explainer — kept factual. */
       h += '<div class="pf-fe-note">Shelter is about <b>36% of the CPI</b> — the single biggest weight in the ' +
         'index. When housing costs move, the whole index moves with them. The 30-year mortgage rate sets the ' +
         'price of buying; landlords watch it when they set rent. That is why the official inflation number ' +
@@ -307,7 +321,7 @@
     if (PF.skip('official-trend')) return;
     var sec = document.createElement('div');
     sec.innerHTML = sectionShell('OFFICIAL TREND — CPI-U, MULTI-MONTH', 'The official line, over time',
-      'The multi-month official CPI line S-02\u2019s headline was missing — next to the community line, honestly labeled.');
+      'The multi-month official CPI line — next to the community line, honestly labeled.');
     root.appendChild(sec);
     var body = sec.querySelector('.pf-fe-body');
     /* Two rails in parallel: official CPI (fred_series) + community index
@@ -375,16 +389,16 @@
     if (PF.skip('wage-gap')) return;
     var sec = document.createElement('div');
     sec.innerHTML = sectionShell('WAGES VS PRICES', 'Is the typical paycheck keeping up?',
-      'Median real earnings growth vs price growth, year over year. The median is the middle worker\u2019s pay, not an average — executive raises pull the average up and leave this untouched. Psych: neutral framing — no doom copy.');
+      'Median real earnings growth vs price growth, year over year. The median is the middle worker\u2019s pay, not an average — executive raises pull the average up and leave this untouched.');
     root.appendChild(sec);
     var body = sec.querySelector('.pf-fe-body');
     api('fred_wage_gap', { limit: 24 }, function (j) {
       if (!j || j.ok === false) { body.innerHTML = emptyHTML(EMPTY_HEAD, EMPTY_BODY); return; }
       if (!j.fred_live) { body.innerHTML = emptyHTML(EMPTY_HEAD, j.note || EMPTY_BODY); return; }
-      /* Stub state: series contracted, ingest not yet landed — wire on arrival. */
+      /* Stub state: the earnings series is not available yet. */
       if (!j.wage_live) {
-        body.innerHTML = emptyHTML('WAGE DATA CONNECTING',
-          j.note || 'Median usual weekly earnings not ingested yet — this panel lights up once the earnings series lands.');
+        body.innerHTML = emptyHTML('WAGE DATA UNAVAILABLE',
+          j.note || 'Median usual weekly earnings are not available yet.');
         return;
       }
       if (j.stale) {
@@ -428,7 +442,7 @@
     if (PF.skip('sahm')) return;
     var sec = document.createElement('div');
     sec.innerHTML = sectionShell('RECESSION WATCH — THE SAHM RULE', 'A mechanical check on the job market',
-      'Off the official unemployment rate. Descriptive only — never a forecast. Psych: no doom framing.');
+      'Off the official unemployment rate. Descriptive only — never a forecast.');
     root.appendChild(sec);
     var body = sec.querySelector('.pf-fe-body');
     api('fred_sahm', {}, function (j) {
@@ -455,7 +469,7 @@
         '<div class="pf-fe-trig" style="left:' + trigX.toFixed(1) + '%;"></div></div>' +
         '<div class="pf-fe-scale"><span>0 pp</span><span>trigger 0.5 pp</span><span>' +
         esc(scale.toFixed(1)) + ' pp</span></div>' +
-        /* rule_plain is backend-drafted; News Desk owns the final copy. */
+        /* rule_plain comes from the backend. */
         '<div class="pf-fe-note">' + esc(j.rule_plain || '') + '</div>';
       var eps = Array.isArray(j.episodes) ? j.episodes : [];
       if (eps.length) {
@@ -469,6 +483,55 @@
       }
       h += '<div class="pf-fe-note">The rule flags deterioration already underway in the job market. ' +
         'It says nothing about how deep or long — and it is not a prediction.</div>';
+      h += stampHTML(j.unrate) + '</div>';
+      body.innerHTML = h;
+    });
+    return sec;
+  }
+
+  /* ---------- S-26 ext-1: Sahm-rule trigger-history strip ----------
+     Extension point only: no gauge recomputation, no duplication of the
+     gauge above. Neutral framing only — the backend framing_line is
+     descriptive-mechanical, and no "every time, a recession followed"
+     copy ships anywhere here.
+     Fail soft: no key / no rows / stale / error / kill -> the strip is
+     simply absent (the gauge section carries the honest states). */
+  function mountSahmHistory(root, afterSec) {
+    if (PF.skip('sahm') || PF.skip('sahm-history')) return;
+    var sec = document.createElement('div');
+    try {
+      if (afterSec && afterSec.parentNode === root && afterSec.nextSibling) {
+        root.insertBefore(sec, afterSec.nextSibling);
+      } else { root.appendChild(sec); }
+    } catch (e) { root.appendChild(sec); }
+    function remove() { try { if (sec.parentNode) sec.parentNode.removeChild(sec); } catch (e) {} }
+    api('fred_economy', { panel: 'sahm_history' }, function (j) {
+      if (!j || j.ok === false) { remove(); return; }
+      if (!j.fred_live || j.stale) { remove(); return; }
+      var tr = Array.isArray(j.triggers) ? j.triggers : [];
+      sec.innerHTML = sectionShell('SAHM RULE — TRIGGER HISTORY', 'Every time the rule has fired',
+        'Computed from the official unemployment series — the same math as the gauge above. Descriptive only; never a forecast.');
+      var body = sec.querySelector('.pf-fe-body');
+      if (!body) { remove(); return; }
+      var h = '<div class="pf-fe-card"><h3>PAST TRIGGERS — OFFICIAL SERIES</h3>' +
+        '<div class="pf-fe-note" style="margin-top:0;">' + esc(j.framing_line || '') + '</div>';
+      if (tr.length) {
+        h += '<div class="pf-fe-strip">';
+        tr.forEach(function (t) {
+          var range = esc(fmtYm(t.start)) +
+            (t.end && t.end !== t.start ? ' \u2013 ' + esc(fmtYm(t.end)) : '');
+          var state = t.recovered
+            ? 'the rule fell back below the 0.50 trigger afterwards'
+            : 'still above the 0.50 trigger in the latest data';
+          h += '<div class="pf-fe-tmark"><div class="pf-fe-tdot" style="background:' +
+            (t.recovered ? '#8a8271' : '#c1121f') + ';"></div><div><b>' + range +
+            '</b> · peak ' + esc(Number(t.peak_value).toFixed(2)) + ' pp · ' + esc(state) +
+            '</div></div>';
+        });
+        h += '</div>';
+      } else {
+        h += '<div class="pf-fe-note">No past triggers in the available history window.</div>';
+      }
       h += stampHTML(j.unrate) + '</div>';
       body.innerHTML = h;
     });

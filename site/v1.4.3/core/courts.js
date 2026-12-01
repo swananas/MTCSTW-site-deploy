@@ -12,7 +12,7 @@
    'JOIN THE FIGHT.' over MTCSTW.COM) and saves via the existing share leg.
    Both buttons hide when their leg is absent — never a broken widget.
    HONESTY: plain_summary renders only when the News Desk wrote it;
-   otherwise "Summary pending News Desk curation". Question presented
+   otherwise "Summary in preparation". Question presented
    likewise. No legal claims are ever generated client-side.
    KILL: ?pf_off=courts  or  localStorage pf_disabled_v1='["courts"]' */
 (function () {
@@ -168,7 +168,7 @@ function detailHTML(id){
   /* Question presented — News Desk curation or the honest pending state. */
   var qp=String(c.question_presented||"").trim();
   if(qp) h+='<div class="ct-qp"><b>Question presented:</b> '+esc(qp)+'</div>';
-  else h+='<div class="ct-pending-note">Question presented — pending News Desk curation.</div>';
+  else h+='<div class="ct-pending-note">Question presented — summary in preparation.</div>';
   /* Plain summary — News Desk curation or the honest pending state. */
   var sum=String(c.plain_summary||"").trim();
   if(sum){
@@ -178,7 +178,7 @@ function detailHTML(id){
     if(c.summary_at){ try{ cred.push(new Date(num(c.summary_at)*1000).toISOString().slice(0,10)); }catch(e){} }
     if(cred.length) h+='<div class="ct-credit">'+esc(cred.join(" · "))+'</div>';
   } else {
-    h+='<div class="ct-pending-note">Summary pending News Desk curation.</div>';
+    h+='<div class="ct-pending-note">Summary in preparation.</div>';
   }
   /* Event timeline */
   var evs=c.events||[];

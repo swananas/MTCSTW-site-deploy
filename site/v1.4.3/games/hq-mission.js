@@ -217,9 +217,9 @@
       if (!j || j.ok !== true || !Array.isArray(j.surfaces)) {
         /* Engine not live (or unreachable): the honest connecting state. */
         panel.innerHTML = '<h3>WHERE IT\'S SURFACING</h3>' +
-          '<div class="mc-empty"><h4>SYNERGY MAP CONNECTING</h4>' +
-          '<p>The engine that traces your work across the network is still being wired up. ' +
-          'Nothing is lost — the map lights up automatically when it lands.</p></div>';
+          '<div class="mc-empty"><h4>SYNERGY MAP UNAVAILABLE</h4>' +
+          '<p>The engine that traces your work across the network is not live yet. ' +
+          'Nothing is lost — check back soon.</p></div>';
         return;
       }
       var counts = {};

@@ -10,9 +10,8 @@
    each labeled separately with its own methodology.
    ZERO XP: this module shows, grants, and promises no XP — no xpGrant,
    no XP-adjacent mechanics, no staking/betting on figures.
-   DESCRIPTIVE ONLY: figures, never predictions. News Desk owns final copy
-   (explainer/regime drafts below are flagged for their review); Psych
-   reviews framing (no doom copy).
+   DESCRIPTIVE ONLY: figures, never predictions. Framing stays neutral
+   (no doom copy).
    HONESTY: SA/NSA chips, vintage/retrieval stamps; stale figures suppressed
    server-side; no key or no rows -> honest "connecting" note; nothing
    estimated, nothing seeded, nothing mocked. Source links http(s)-only.
@@ -127,9 +126,9 @@
   function emptyHTML(head, body) {
     return '<div class="pf-fm2-empty"><h4>' + esc(head) + '</h4><p>' + esc(body) + '</p></div>';
   }
-  var EMPTY_HEAD = 'OFFICIAL DATA CONNECTING';
-  var EMPTY_BODY = 'The official feed is being wired to live FRED figures. ' +
-    'Nothing here is estimated or seeded — the numbers appear the moment the feed is connected.';
+  var EMPTY_HEAD = 'OFFICIAL DATA UNAVAILABLE';
+  var EMPTY_BODY = 'Official figures are temporarily unavailable. ' +
+    'Nothing here is estimated or seeded — check back soon.';
   function stampHTML(c) {
     if (!c) return '';
     var bits = [];
@@ -175,16 +174,15 @@
         '(' + esc(j.shelter_weight_source || 'BLS') + '). This is arithmetic — weight × rent growth — ' +
         'not a model of anything.</div></div>' :
         '<div class="pf-fm2-card"><h3>SHELTER\u2019S SHARE OF INFLATION</h3>' +
-        '<div class="pf-fm2-note">Rent figures still connecting — this card fills in once the rent index lands.</div></div>';
-      /* EXPLAINER_DRAFT: News Desk owns final copy; Psych reviews framing
-         (no doom copy). Rendered with a DRAFT chip until signed. */
+        '<div class="pf-fm2-note">Rent figures are not available yet.</div></div>';
+      /* Explainer copy comes from the backend payload. */
       html = '<div class="pf-fm2-grid">' +
         rentCard('30-YEAR MORTGAGE RATE', j.mortgage) +
         rentCard('RENT OF PRIMARY RESIDENCE', j.rent) +
         contrib +
         '<div class="pf-fm2-card"><h3>WHY HOUSING MOVES THE INDEX</h3>' +
         '<div class="pf-fm2-note">' + esc(j.explainer_draft || '') +
-        ' <span class="pf-fm2-chip">DRAFT COPY</span></div></div>' +
+        '</div></div>' +
         '</div>';
     }
     box.innerHTML =

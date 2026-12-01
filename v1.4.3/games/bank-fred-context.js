@@ -24,10 +24,9 @@
 
   var BACKEND = window.PF_BACKEND_URL;
   var TIMEOUT_MS = 12000;
-  var EMPTY_HEAD = 'OFFICIAL RATES CONNECTING';
-  var EMPTY_BODY = 'The official rates feed is being wired to live FRED ' +
-    'figures. Nothing here is estimated or seeded — the rate cards appear ' +
-    'the moment the official feed is connected.';
+  var EMPTY_HEAD = 'OFFICIAL RATES UNAVAILABLE';
+  var EMPTY_BODY = 'Official rate figures are temporarily unavailable. ' +
+    'Nothing here is estimated or seeded — check back soon.';
   var WAITING_HEAD = 'FEED CONNECTED \u2014 FIRST REFRESH PENDING';
   var WAITING_BODY = 'The official feed is connected and the first data ' +
     'refresh is still on its way. Nothing here is estimated or seeded.';
@@ -219,11 +218,11 @@
             var note = j.inverted
               ? 'Inverted — the 10-year yield sits below the 2-year. A mechanical reading of the curve, not a forecast.'
               : 'Normal — the 10-year yield sits above the 2-year. A mechanical reading of the curve, not a forecast.';
-            /* REGIME_DRAFT equivalent: News Desk owns final copy. */
+            /* Yield-curve regime note. */
             add(modelCard('YIELD-CURVE SPREAD (10Y \u2212 2Y)', 'MODEL · M-03',
               '<div class="pf-bf-value">' + esc(val) + '</div>' +
               '<div class="pf-bf-period">' + esc(j.history && j.history[0] ? j.history[0].period_label : '') + '</div>',
-              esc(note) + ' <span class="pf-bf-chip">DRAFT COPY</span>',
+              esc(note),
               'FRED \u00b7 DGS10 \u2212 DGS2 \u00b7 ' +
               (j.retrieved_at ? 'RETRIEVED ' + esc(fmtRetrieved(j)) : '')));
           });
@@ -236,7 +235,7 @@
               '<div class="pf-bf-value">' + esc(j.real_rate_label || '') + '</div>' +
               '<div class="pf-bf-period">' + esc(String(j.regime || '').toUpperCase()) + ' \u00b7 ' +
               esc(j.period_label || '') + '</div>',
-              esc(copy) + ' <span class="pf-bf-chip">DRAFT COPY</span>',
+              esc(copy),
               'FRED \u00b7 FEDFUNDS \u2212 PCEPI YoY \u00b7 regimes: \u2265+2% restrictive / 0–2% neutral / &lt;0% accommodative'));
           });
         }

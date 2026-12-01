@@ -103,8 +103,8 @@
 
     var inner;
     if (!live || (!fam.length && !rest.length)) {
-      inner = '<div class="pf-fred-empty"><h4>OFFICIAL DATA CONNECTING</h4>' +
-        '<p>' + esc((j && j.note) || 'The official macro rail appears when the feed connects. Nothing here is estimated.') + '</p></div>';
+      inner = '<div class="pf-fred-empty"><h4>OFFICIAL DATA UNAVAILABLE</h4>' +
+        '<p>' + esc((j && j.note) || 'Official figures are temporarily unavailable. Nothing here is estimated.') + '</p></div>';
     } else {
       inner =
         '<div class="pf-mrail-fam"><div class="pf-mrail-famhead">THE THREE OFFICIAL INFLATION READS — ONE FAMILY, NO CHERRY-PICKING</div>' +

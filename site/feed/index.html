@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){var t='dark';try{var s=localStorage.getItem('pf_theme');if(s==='light'||s==='dark')t=s;}catch(e){}document.documentElement.setAttribute('data-theme',t);})();</script>
+<script>(function(p){var f=/^\/api(\/|$)/.test(p)?"build":/^\/enterprise(\/|$)/.test(p)?"scale":"fight";document.documentElement.setAttribute("data-face",f);try{localStorage.setItem("pf_face",f)}catch(e){}})(location.pathname)</script>
+<link rel="stylesheet" href="/v1.4.3/core/pf-faces.css">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Feed — The Propaganda Factory</title>
+<meta name="description" content="The Feed — memes, posts, designs and dispatches from the Propaganda Factory vault and the Sick Left Radicals network.">
+<link rel="canonical" href="https://www.mtcstw.com/feed">
+<meta property="og:title" content="The Feed — The Propaganda Factory">
+<meta property="og:description" content="The Feed — memes, posts, designs and dispatches from the Propaganda Factory vault and the Sick Left Radicals network.">
+<meta property="og:image" content="https://www.mtcstw.com/v1.4.3/pwa/icon-512.png">
+<meta property="og:url" content="https://www.mtcstw.com/feed">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Feed — The Propaganda Factory">
+<meta name="twitter:description" content="The Feed — memes, posts, designs and dispatches from the Propaganda Factory vault and the Sick Left Radicals network.">
+<meta name="twitter:image" content="https://www.mtcstw.com/v1.4.3/pwa/icon-512.png">
+<meta name="theme-color" content="#c1121f">
+<link rel="icon" href="/v1.4.3/pwa/icon-192.png">
+<link rel="apple-touch-icon" href="/v1.4.3/pwa/apple-touch-icon.png">
+<link rel="manifest" href="/v1.4.3/pwa/manifest.json">
+<link rel="stylesheet" href="/v1.4.3/core/bundle-styles.css">
+<style>
+  html,body{margin:0;padding:0;background:var(--pf-bg);color:var(--pf-text);font-family:var(--pf-font-body);}
+  #pf-boot{min-height:100vh;}
+  .pf-topbar{position:sticky;top:0;z-index:10000;height:56px;display:flex;align-items:center;gap:10px;padding:0 12px;background:var(--pf-bar-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:2px solid var(--pf-accent);box-sizing:border-box;}
+  .pf-topbar-brand{color:var(--pf-accent);font-weight:900;font-size:18px;letter-spacing:.1em;text-decoration:none;flex:0 0 auto;}
+  .pf-topbar-nav{display:flex;align-items:center;gap:14px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;white-space:nowrap;flex:1 1 auto;min-width:0;}
+  .pf-topbar-nav::-webkit-scrollbar{display:none;}
+  .pf-topbar-nav a{color:var(--pf-text);text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.05em;flex:0 0 auto;padding:10px 2px;}
+  .pf-topbar-nav a:hover{color:var(--pf-accent-ink);}
+  .pf-topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex:0 0 auto;}
+  #pf-topbar-search{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:none;border:1px solid var(--pf-border);border-radius:50%;color:var(--pf-text);cursor:pointer;flex:0 0 auto;padding:0;}
+  #pf-topbar-search:hover{border-color:var(--pf-accent);color:var(--pf-text);}
+  #pf-topbar-search svg{width:18px;height:18px;display:block;}
+  #pf-topbar-user{flex:0 0 auto;min-width:0;display:flex;}
+  #pf-topbar-panel{position:absolute;top:56px;left:0;right:0;background:var(--pf-bar-bg);border-bottom:1px solid var(--pf-border);z-index:9999;box-shadow:0 12px 32px rgba(0,0,0,.5);}
+  #pf-topbar-panel[hidden]{display:none;}
+  .pf-skip-link{position:absolute;left:-9999px;top:0;background:var(--pf-accent-ink);color:#0a0a0a;font:bold 14px sans-serif;padding:12px 20px;z-index:100000;text-decoration:none;}
+  .pf-skip-link:focus{left:0;}
+
+  /* Uniform PF header (4-pillar) — added 2026-10-09 */
+  .pf-topbar{
+    position:fixed;top:0;left:0;right:0;z-index:10000;
+    padding:calc(env(safe-area-inset-top, 0px) + 12px) 16px 14px;
+    background:var(--pf-bg);
+    border-bottom:1px solid var(--pf-accent);
+    touch-action:manipulation;
+  }
+  @media (display-mode: standalone){
+    .pf-topbar{padding-top:48px;}
+  }
+  .pf-topbar-inner{
+    max-width:960px;margin:0 auto;
+    display:flex;align-items:center;gap:10px;
+  }
+  .pf-topbar-brand{
+    color:var(--pf-text);font-weight:900;font-size:16px;letter-spacing:.08em;
+    text-decoration:none;flex:0 0 auto;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:color-mix(in srgb, var(--pf-accent) 30%, transparent);
+    cursor:pointer;padding:8px 2px;
+  }
+  .pf-topbar-brand span{color:var(--pf-accent);}
+  .pf-pillars-nav{
+    display:flex;gap:6px;flex:1 1 auto;
+  }
+  .pf-pillars-nav::-webkit-scrollbar{display:none;}
+  .pf-pillar{
+    flex:1 1 0;text-align:center;text-decoration:none;
+    background:transparent;border:1px solid var(--pf-border);border-radius:8px;
+    padding:10px 4px;color:var(--pf-text-dim);
+    font-size:11px;font-weight:700;letter-spacing:.06em;
+    white-space:nowrap;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:color-mix(in srgb, var(--pf-accent) 30%, transparent);
+    cursor:pointer;
+  }
+  .pf-pillar:active{color:var(--pf-text);background:var(--pf-surface);}
+  .pf-tagline{display:none;}
+</style>
+<script>window.__PF_BUILD="20261114-1743-c9045cac";</script>
+<script>(function(){
+  try{
+    var cur = window.__PF_BUILD; if(!cur) return;
+    if(sessionStorage.getItem('pf_upd_'+cur)) return; // already handled this build
+    fetch('/version.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(v){
+      if(v && v.build && v.build!==cur){
+        sessionStorage.setItem('pf_upd_'+v.build,'1');
+        var done=function(){ location.reload(); };
+        if('serviceWorker' in navigator){
+          navigator.serviceWorker.getRegistrations().then(function(rs){
+            return Promise.all(rs.map(function(r){return r.unregister();}));
+          }).then(function(){
+            if(window.caches){ return caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){return caches.delete(k);})); }); }
+          }).then(done).catch(done);
+        } else done();
+      }
+    }).catch(function(){});
+    // Aggressive SW update check
+    if('serviceWorker' in navigator){ navigator.serviceWorker.ready.then(function(r){ try{ r.update(); }catch(e){} }); }
+  }catch(e){}
+})();</script>
+<script src="/v1.4.3/core/pf-faces.js" defer></script>
+<link rel="stylesheet" href="/pf-brand.css">
+<script src="/pf-theme.js" defer></script>
+<script src="/pf-chrome.js" defer></script>
+<style>
+  /* ---------- HOME FEED (native UGC feed, 20261023) ----------
+     Card design carried over unchanged from the former homepage feed
+     styles — same .kh-card design language, new single static source. */
+  #pf-home-feed{
+    --kh-bg:var(--pf-bg); --kh-card:var(--pf-surface); --kh-card2:var(--pf-surface); --kh-line:var(--pf-surface-raised);
+    --kh-red:var(--pf-accent); --kh-red-bright:var(--pf-accent-ink); --kh-cream:var(--pf-text);
+    --kh-dim:var(--pf-text-dim); --kh-faint:#5a554b; --kh-green:#2fbf71;
+    background:var(--kh-bg); color:var(--kh-cream);
+    max-width:560px; margin:0 auto; min-height:60vh;
+    -webkit-font-smoothing:antialiased; line-height:1.5;
+  }
+  #pf-home-feed{ --kh-card:var(--pf-surface); }
+  /* F/B/S bar never renders here: gated pf-faces injects nothing (flag in
+     <head>); this also hides --auto if a stale pre-gate copy executes. */
+  nav.pf-faces--auto{ display:none !important; }
+  /* 4-pillar nav (UX sprint ITER-2, quieted ITER-5: nav strip, not cards) */
+  .pf-pillars{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; padding:6px 14px 8px; }
+  .pf-pillar-btn{ display:flex; align-items:center; justify-content:center; gap:6px; padding:9px 4px;
+    background:transparent; border:1px solid var(--pf-surface-raised); border-radius:10px; color:var(--pf-text-dim);
+    font-size:10px; font-weight:700; letter-spacing:.1em; text-decoration:none;
+    min-height:44px; touch-action:manipulation; -webkit-tap-highlight-color:color-mix(in srgb, var(--pf-accent) 30%, transparent); }
+  .pf-pillar-btn .em{ font-size:15px; }
+  .pf-pillar-btn:active{ background:var(--pf-surface); color:var(--pf-text); border-color:var(--pf-accent-ink); }
+  /* Campaign join card entrance */
+  #pf-campaign-join{ animation:pf-cj-in .5s ease-out; }
+  @keyframes pf-cj-in{ from{ opacity:0; transform:translateY(12px);} to{ opacity:1; transform:none;} }
+  @media (prefers-reduced-motion:reduce){ #pf-campaign-join{ animation:none; } }
+  #pf-home-feed .kh-feed-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    padding:14px 20px 6px;
+  }
+  #pf-home-feed .kh-feed-head h2{ font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--kh-dim); font-weight:700; margin:0; }
+  #pf-home-feed .kh-feed-head .kh-tick{ font-size:11px; color:var(--kh-faint); display:flex; align-items:center; gap:6px; }
+  #pf-home-feed .kh-feed-head .kh-tick i{ width:6px; height:6px; border-radius:50%; background:var(--kh-green); display:inline-block; }
+  #pf-home-feed .kh-feed-tabs{ display:flex; gap:8px; flex-wrap:wrap; padding:6px 14px 2px; }
+  #pf-home-feed .kh-tab{ padding:8px 16px; border-radius:20px; border:1px solid color-mix(in srgb, var(--pf-text) 15%, transparent); background:transparent; color:var(--pf-text-dim); font-size:13px; font-weight:700; cursor:pointer; }
+  #pf-home-feed .kh-tab:active{ transform:scale(.94); background:color-mix(in srgb, var(--pf-accent) 15%, transparent); }
+  #pf-home-feed .kh-tab.kh-active{ background:var(--pf-accent); border-color:var(--pf-accent); color:var(--pf-text); }
+  #pf-home-feed .kh-feed{ padding:10px 14px 30px; display:flex; flex-direction:column; gap:12px; }
+  /* BATCHED FEED: sentinel + skeletons + end state */
+  #kh-feed-sentinel{ height:2px; }
+  #pf-home-feed .kh-skeleton{ min-height:132px; }
+  #pf-home-feed .kh-feed-end{ text-align:center; color:#5a554b; font-size:13px; padding:28px 16px 10px; line-height:1.6; }
+  #pf-home-feed .kh-feed-end span{ font-size:12px; color:#3a372f; }
+  #pf-home-feed .kh-card{
+    background:var(--kh-card); border:1px solid var(--kh-line); border-radius:16px;
+    padding:16px 16px 13px;
+    transition:transform .12s, border-color .2s;
+  }
+  #pf-home-feed .kh-card:active{ transform:scale(.985); }
+  #pf-home-feed .kh-badge{
+    display:inline-flex; align-items:center;
+    font-family:var(--pf-font-mono); font-size:10px; font-weight:700; letter-spacing:.18em;
+    color:var(--kh-red-bright); border:1px solid var(--kh-red); border-radius:999px;
+    padding:5px 12px; margin-bottom:10px; background:color-mix(in srgb, var(--pf-accent) 8%, transparent);
+  }
+  #pf-home-feed .kh-card .kh-q{ font-size:15px; font-weight:600; margin-bottom:8px; color:var(--kh-cream); }
+  #pf-home-feed .kh-card-img{ width:100%; height:auto; display:block; border-radius:12px; margin:2px 0 10px; }
+  #pf-home-feed .kh-author-card{ cursor:pointer; }
+  #pf-home-feed .kh-author-beat{ font-size:14px; line-height:1.45; color:var(--pf-text-dim); margin-bottom:8px; }
+  #pf-home-feed .kh-author-cta{ color:var(--pf-accent-ink); font-weight:700; font-size:12px; letter-spacing:.05em; text-decoration:none; white-space:nowrap; }
+  #pf-home-feed .kh-net-head{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  #pf-home-feed .kh-net-avatar{ width:40px; height:40px; border-radius:50%; object-fit:cover; flex:none; background:var(--pf-surface); }
+  #pf-home-feed .kh-net-name{ font-size:14px; font-weight:800; color:var(--kh-cream); line-height:1.25; }
+  #pf-home-feed .kh-net-plat{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--kh-dim); }
+  #pf-home-feed .kh-net-title{ color:inherit; text-decoration:none; }
+  #pf-home-feed .kh-net-title:active{ color:var(--pf-accent-ink); }
+  #pf-home-feed .kh-dbg{ font-family:var(--pf-font-mono); font-size:10px; line-height:1.5; color:#7ac74f; border:1px dashed #3a4a2a; border-radius:8px; padding:6px 8px; margin-top:8px; word-break:break-word; }
+  #pf-home-feed .kh-card-meta{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    margin-top:12px; padding-top:10px; border-top:1px dashed var(--kh-line);
+    font-size:12px; color:var(--kh-faint);
+  }
+  #pf-home-feed .kh-src{ font-family:var(--pf-font-mono); font-size:10.5px; letter-spacing:.06em; }
+  #pf-home-feed .kh-share-btn{
+    background:transparent; border:1px solid var(--kh-line); color:var(--kh-cream);
+    border-radius:10px; font-size:12px; font-weight:700; letter-spacing:.06em;
+    padding:8px 14px; cursor:pointer; touch-action:manipulation; flex:none;
+  }
+  #pf-home-feed .kh-share-btn:active{ transform:scale(.96); border-color:var(--kh-red); }
+  #pf-home-feed .kh-shimmer{
+    height:14px; border-radius:7px; margin:6px 0;
+    background:linear-gradient(90deg,var(--pf-surface) 25%,var(--pf-surface-raised) 50%,var(--pf-surface) 75%);
+    background-size:200% 100%;
+    /* static placeholder — no infinite repaint while scrolling on iOS */
+  }
+  #pf-home-feed .kh-toast{
+    position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(80px) translateZ(0);
+    background:var(--kh-red); color:var(--pf-text); font-weight:700; font-size:14px;
+    padding:13px 24px; border-radius:999px; z-index:99; opacity:0;
+    transition:transform .3s cubic-bezier(.2,.9,.3,1.2), opacity .3s;
+    box-shadow:0 8px 30px color-mix(in srgb, var(--pf-accent) 50%, transparent); white-space:nowrap; pointer-events:none;
+  }
+  #pf-home-feed .kh-toast.kh-show{ transform:translateX(-50%) translateY(0); opacity:1; }
+</style>
+<style>#pf-home-feed{max-width:680px;margin:0 auto;}</style>
+</head>
+<body>
+<a href="#main" class="pf-skip-link">Skip to main content</a>
+<div id="pf-boot">
+<header class="pf-topbar">
+  <div class="pf-topbar-inner">
+    <button class="pf-snav-toggle" id="pf-snav-toggle" aria-label="Open menu" aria-expanded="false" type="button"><span></span><span></span><span></span></button>
+    <a href="/" class="pf-topbar-brand" onclick="window.location.href='/';return false;">MTC<span>STW</span></a>
+    <nav class="pf-pillars-nav" aria-label="Mission pillars">
+      <a class="pf-pillar" href="/create">CREATE</a>
+      <a class="pf-pillar" href="/sick-left-radicals">CONNECT</a>
+      <a class="pf-pillar" href="/cells">COORDINATE</a>
+      <a class="pf-pillar" href="/money">CAPITAL</a>
+    </nav>
+  </div>
+  <p class="pf-tagline">JOIN THE FIGHT. Four ways in.</p>
+</header>
+<!-- PF-SIDENAV v1 -->
+<style>
+.pf-snav-toggle{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;background:none;border:none;cursor:pointer;padding:8px;margin-left:-8px;flex-shrink:0;-webkit-tap-highlight-color:transparent}
+.pf-snav-toggle span{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s ease,opacity .25s ease}
+.pf-snav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.pf-snav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.pf-snav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.pf-snav-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:9998}
+.pf-snav-overlay.open{opacity:1;pointer-events:auto}
+.pf-snav{position:fixed;top:0;left:0;bottom:0;width:min(320px,85vw);background:var(--pf-surface);color:var(--pf-text);z-index:9999;transform:translateX(-105%);transition:transform .28s cubic-bezier(.32,.72,.35,1);overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:8px 0 32px rgba(0,0,0,.5)}
+.pf-snav.open{transform:translateX(0)}
+.pf-snav-head{display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid var(--pf-border);position:sticky;top:0;background:var(--pf-surface);z-index:1}
+.pf-snav-brand{font-weight:800;letter-spacing:.06em;font-size:15px}
+.pf-snav-brand span{color:var(--pf-accent)}
+.pf-snav-close{background:none;border:none;color:var(--pf-text-dim);font-size:22px;cursor:pointer;width:44px;height:44px;line-height:1;-webkit-tap-highlight-color:transparent}
+.pf-snav-group{padding:12px 0 4px}
+.pf-snav-kicker{display:block;padding:8px 20px 4px;font-size:11px;letter-spacing:.18em;color:var(--pf-text-faint);font-weight:700}
+.pf-snav a.pf-snav-link{display:flex;align-items:center;gap:12px;padding:12px 20px;color:var(--pf-text);text-decoration:none;font-size:15px;font-weight:600;min-height:48px}
+.pf-snav a.pf-snav-link:active{background:var(--pf-surface-raised)}
+.pf-snav-link .em{font-size:20px;width:28px;text-align:center;flex-shrink:0}
+.pf-snav-foot{padding:16px 20px 32px;font-size:11px;color:var(--pf-text-faint);line-height:1.6;border-top:1px solid var(--pf-border);margin-top:8px}
+</style>
+<div class="pf-snav-overlay" id="pf-snav-overlay"></div>
+<nav class="pf-snav" id="pf-snav" aria-label="Site tools">
+  <div class="pf-snav-head">
+    <div class="pf-snav-brand">MTC<span>STW</span></div>
+    <button class="pf-snav-close" id="pf-snav-close" aria-label="Close menu" type="button">&times;</button>
+  </div>
+  <div class="pf-snav-group">
+    <span class="pf-snav-kicker">INVESTIGATE</span>
+    <a class="pf-snav-link" href="/ghouls/"><span class="em">&#x1F479;</span>The Ghoul Index</a>
+    <a class="pf-snav-link" href="/detective/"><span class="em">&#x1F50D;</span>Price Detective</a>
+    <a class="pf-snav-link" href="/slumlord/"><span class="em">&#x1F3DA;&#xFE0F;</span>Slumlord Dossier</a>
+    <a class="pf-snav-link" href="/dossier/"><span class="em">&#x1F4CB;</span>My Dossier</a>
+  </div>
+  <div class="pf-snav-group">
+    <span class="pf-snav-kicker">ACT</span>
+    <a class="pf-snav-link" href="/dig/"><span class="em">&#x1F3AF;</span>Bounties</a>
+    <a class="pf-snav-link" href="/money/"><span class="em">&#x1F4B0;</span>Money Hub</a>
+    <a class="pf-snav-link" href="/create/"><span class="em">&#x1F3A8;</span>Creator Studio</a>
+    <a class="pf-snav-link" href="/nodes/"><span class="em">&#x1F4BB;</span>Run a Node</a>
+  </div>
+  <div class="pf-snav-group">
+    <span class="pf-snav-kicker">EXPLORE</span>
+    <a class="pf-snav-link" href="/model/"><span class="em">&#x2692;&#xFE0F;</span>Model the Data</a>
+    <a class="pf-snav-link" href="/town/"><span class="em">&#x1F3D8;&#xFE0F;</span>Your Town</a>
+    <a class="pf-snav-link" href="/cells/"><span class="em">&#x1F465;</span>Cells</a>
+    <a class="pf-snav-link" href="/karl/"><span class="em">&#x1F916;</span>Ask Karl</a>
+    <a class="pf-snav-link" href="/faq/"><span class="em">❓</span>FAQ</a>
+  </div>
+    <div class="pf-snav-group">
+    <span class="pf-snav-kicker">LEGAL</span>
+    <a class="pf-snav-link" href="/privacy/"><span class="em">🔒</span>Privacy Policy</a>
+    <a class="pf-snav-link" href="/terms/"><span class="em">📜</span>Terms of Service</a>
+    <a class="pf-snav-link" href="/cookies/"><span class="em">🍪</span>Cookie Policy</a>
+    <a class="pf-snav-link" href="/accessibility/"><span class="em">♿</span>Accessibility</a>
+  </div>
+  <div class="pf-snav-foot">© 2026 The Propaganda Factory.<br>Discover your power.<br>Stop waiting for the government to fix itself.</div>
+</nav>
+<script>
+(function(){
+  if(window.__pfSnavInit) return; window.__pfSnavInit = true;
+  var toggle = document.getElementById('pf-snav-toggle');
+  var nav = document.getElementById('pf-snav');
+  var overlay = document.getElementById('pf-snav-overlay');
+  var closeBtn = document.getElementById('pf-snav-close');
+  if(!toggle || !nav || !overlay) return;
+  function open(){ nav.classList.add('open'); overlay.classList.add('open'); toggle.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+  function close(){ nav.classList.remove('open'); overlay.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+  toggle.addEventListener('click', function(){ nav.classList.contains('open') ? close() : open(); });
+  if(closeBtn) closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && nav.classList.contains('open')) close(); });
+  var sx=null;
+  nav.addEventListener('touchstart', function(e){ sx=e.touches[0].clientX; }, {passive:true});
+  nav.addEventListener('touchmove', function(e){
+    if(sx===null) return;
+    var dx=e.touches[0].clientX - sx;
+    if(dx < -60){ close(); sx=null; }
+  }, {passive:true});
+})();
+</script>
+
+<main id="main">
+  <div id="pf-home-feed">
+  <div class="kh-feed-head">
+    <h2>THE FEED</h2>
+    <span class="kh-tick"><i></i>FROM THE VAULT</span>
+  </div>
+  <div class="kh-feed-tabs" id="kh-feed-tabs" role="tablist" aria-label="Filter the feed">
+    <button class="kh-tab kh-active" type="button" data-filter="all">ALL</button>
+    <button class="kh-tab" type="button" data-filter="meme">MEMES</button>
+    <button class="kh-tab" type="button" data-filter="post">POSTS</button>
+    <button class="kh-tab" type="button" data-filter="design">DESIGNS</button>
+    <button class="kh-tab" type="button" data-filter="creator">CREATOR</button>
+    <button class="kh-tab" type="button" data-filter="protest">PROTEST</button>
+  </div>
+  <div class="kh-feed" id="kh-feed"></div>
+  <!-- NATIVE UGC FEED: one static bundle (/feed/ugc-feed.json) rendered
+       in batches of 10 — the sentinel below triggers the next batch. -->
+  <div id="kh-feed-sentinel" aria-hidden="true"></div>
+
+  <div class="pf-brand-foot">
+    <span class="pf-promise">Discover your power.</span>
+    <p class="pf-mission">Stop waiting for the government to fix itself.</p>
+  </div>
+  <div class="kh-toast" id="kh-toast"></div>
+</div>
+</main>
+</div>
+<script>
+/* ---------- HOME FEED (native UGC feed, 20261023; ranking v4.3) ----------
+   One source: the static bundle /feed/ugc-feed.json (Shane's own UGC —
+   memes, posts, designs, creator shots, protest photos — plus the
+   SLR network's latest posts, folded in at build time from the
+   aggregation index, display-only). No API, no database, nothing
+   else is fetched.
+   ORDER IS ALGORITHMIC, computed in the browser only. Two pools,
+   unseen first (seen-set lives in localStorage on the device — never
+   sent anywhere, no D1, no server state). Within a pool every card
+   carries a transparent score: freshness (date rank within the pool;
+   cards whose date is their bank-ingest date say so via date_basis)
+   + provenance weight (Shane's UGC ahead of network posts) + this
+   device's own engagement (taps/shares in localStorage, capped and
+   decaying daily). Cards are drawn weighted-random by score, batch
+   by batch, with a diversity penalty for same-type / same-source
+   cards already in the batch — and in the ALL view each batch obeys
+   mix quotas: at most 5 designs per 10 content slots, and meme /
+   post / protest / creator guaranteed a slot while their unseen
+   pool lasts. ?pf_debug=feed shows the score breakdown per card.
+   Cards render 10 at a time, as the sentinel scrolls into view.
+   AUTHOR SPOTLIGHTS (CEO order 2026-10-25): the bundle also carries
+   type=author cards for the SLR roster (MTCSTW itself excluded by
+   CEO ruling). They are NOT shuffled into the bank — they are
+   inserted by withAuthors() at exactly 0.5 per 10 rendered (one per
+   20, position 6 of every second batch), ALL view only, daily-seeded
+   order, no repeats until the pool is exhausted. Propaganda scores
+   never render in the feed — scores are catalog-only. */
+(function(){
+"use strict";
+var BATCH = 10;
+var LABELS = { meme:'MEMES', post:'POSTS', design:'DESIGNS', creator:'CREATOR', protest:'PROTEST', author:'CREATOR SPOTLIGHT' };
+var DEBUG_FEED = /[?&]pf_debug=feed(&|$)/.test(location.search || '');
+var feedEl = document.getElementById('kh-feed');
+var sentinel = document.getElementById('kh-feed-sentinel');
+var tabsEl = document.getElementById('kh-feed-tabs');
+if(!feedEl || !sentinel) return;
+var allCards = [], authorCards = [], view = [], shown = 0, toastTimer = null;
+
+/* ---- rotation algorithm (client-side only) ---- */
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function dailySeed(){
+  var d = new Date();
+  return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+}
+var SEEN_KEY = 'pf_feed_seen_v1';
+function seenSet(){
+  try{
+    var raw = localStorage.getItem(SEEN_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    var s = {};
+    if(Array.isArray(arr)) arr.forEach(function(id){ s[id] = 1; });
+    return s;
+  }catch(e){ return {}; }
+}
+function markSeen(ids){
+  try{
+    var raw = localStorage.getItem(SEEN_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    if(!Array.isArray(arr)) arr = [];
+    var have = {};
+    arr.forEach(function(id){ have[id] = 1; });
+    ids.forEach(function(id){ if(!have[id]){ arr.push(id); have[id] = 1; } });
+    if(arr.length > 400) arr = arr.slice(arr.length - 400);
+    localStorage.setItem(SEEN_KEY, JSON.stringify(arr));
+  }catch(e){}
+}
+/* ---- light ranking + mix quotas (v4.3) ----
+   Score (per pool, so unseen-first is structural, not a weight):
+     base = 0.35 + 2 * freshness + provenance + 0.6 * engagement
+     freshness  = rank-normalized over the pool's distinct dates,
+                  newest date = 1; same-date cards share a rank
+     provenance = shane-ugc 0.30, slr-network 0.15, anything else 0
+     engagement = this device's taps/shares for the card, stored in
+                  localStorage (pf_feed_engage_v1), exponentially
+                  decaying x0.92/day, capped at 1
+   Assembly draws cards weighted-random by an effective score that
+   also subtracts a diversity penalty (0.06 per same-type and 0.04
+   per same-source card already placed in the current batch).
+   ALL view assembles in the same 10/9 content blocks withAuthors()
+   consumes, with quotas per block: designs capped at 5, and each of
+   meme/post/protest/creator guaranteed a slot while that type still
+   has cards in the queue being drawn from. Filtered views assemble
+   in plain 10-blocks with no quotas — they stay pure. */
+var ENGAGE_KEY = 'pf_feed_engage_v1';
+var PROV_W = { 'shane-ugc': 0.30, 'slr-network': 0.15 };
+var GUARANTEE_TYPES = ['meme', 'post', 'protest', 'creator'];
+var DESIGN_CAP = 5;
+var PEN_TYPE = 0.06, PEN_SRC = 0.04;
+function dayNumber(){
+  var d = new Date();
+  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+}
+function engageStore(){
+  try{
+    var raw = localStorage.getItem(ENGAGE_KEY);
+    var m = raw ? JSON.parse(raw) : {};
+    return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {};
+  }catch(e){ return {}; }
+}
+function engageValue(entry, today){
+  if(!entry || typeof entry.v !== 'number') return 0;
+  var age = today - (entry.d || today);
+  if(age < 0) age = 0;
+  var v = entry.v * Math.pow(0.92, age);
+  return v > 1 ? 1 : v;
+}
+function recordEngage(id, kind){
+  try{
+    var today = dayNumber();
+    var m = engageStore();
+    var cur = engageValue(m[id], today) + (kind === 's' ? 0.15 : 0.05);
+    m[id] = { v: cur > 1.2 ? 1.2 : cur, d: today };
+    var ids = Object.keys(m);
+    if(ids.length > 500){
+      ids.sort(function(a, b){ return (m[a].d || 0) - (m[b].d || 0); });
+      ids.slice(0, ids.length - 500).forEach(function(k){ delete m[k]; });
+    }
+    localStorage.setItem(ENGAGE_KEY, JSON.stringify(m));
+  }catch(e){}
+}
+function scorePool(pool, rand, eng, today, info){
+  /* Freshness is rank-normalized over the pool's DISTINCT dates, ties
+     sharing a rank. Per-card ranks would be meaningless on this bank:
+     598 cards share the 2026-10-24 ingest date, so a card posted
+     2026-10-12 would rank below 634 cards and score fresh ~0.2 —
+     indistinguishable from a year-old card, and the top of the feed
+     measurably skewed OLDER than the bank mean. On the distinct-date
+     ladder (106 rungs), 2026-10-12 sits near the top, as it should. */
+  var ladder = [];
+  var onLadder = {};
+  pool.forEach(function(c){
+    var d = c.date || '';
+    if(!onLadder[d]){ onLadder[d] = 1; ladder.push(d); }
+  });
+  ladder.sort(function(a, b){ return String(b).localeCompare(String(a)); });
+  var rung = {};
+  ladder.forEach(function(d, i){ rung[d] = ladder.length ? 1 - i / ladder.length : 0; });
+  pool.forEach(function(c){
+    var fresh = rung[c.date || ''] || 0;
+    var prov = PROV_W[c.provenance] || 0;
+    var engV = engageValue(eng[c.id], today);
+    info[c.id] = { fresh: fresh, prov: prov, eng: engV,
+                   score: 0.35 + 2 * fresh + prov + 0.6 * engV };
+  });
+}
+function assemble(cards, quotaSizes){
+  if(cards.length < 2) return cards.slice();
+  var rand = mulberry32(dailySeed());
+  var seen = seenSet();
+  var eng = engageStore(), today = dayNumber();
+  var unseen = [], seenArr = [];
+  cards.forEach(function(c){ (seen[c.id] ? seenArr : unseen).push(c); });
+  var info = {};
+  scorePool(unseen, rand, eng, today, info);
+  scorePool(seenArr, rand, eng, today, info);
+  var queues = [unseen, seenArr];
+  var out = [], blockIdx = 0;
+  function queue(){ return queues[0].length ? queues[0] : queues[1]; }
+  while(queues[0].length || queues[1].length){
+    var size = quotaSizes ? quotaSizes[blockIdx % quotaSizes.length] : BATCH;
+    var typeCount = {}, srcCount = {}, placedTypes = {};
+    for(var slot = 0; slot < size; slot++){
+      var q = queue();
+      if(!q.length) break;
+      var slotsLeft = size - slot;
+      var cand = q, restrict = null, capDesign = false;
+      if(quotaSizes){
+        var unmet = GUARANTEE_TYPES.filter(function(t){
+          return !placedTypes[t] && q.some(function(c){ return c.type === t; });
+        });
+        if(unmet.length && slotsLeft <= unmet.length) restrict = unmet;
+        capDesign = (typeCount.design || 0) >= DESIGN_CAP;
+      }
+      if(restrict) cand = q.filter(function(c){ return restrict.indexOf(c.type) >= 0; });
+      if(capDesign){
+        var nd = cand.filter(function(c){ return c.type !== 'design'; });
+        if(nd.length) cand = nd;
+      }
+      if(!cand.length) cand = q;
+      var total = 0, weights = [];
+      for(var ci2 = 0; ci2 < cand.length; ci2++){
+        var cc = cand[ci2];
+        var pen = PEN_TYPE * (typeCount[cc.type] || 0) + PEN_SRC * (srcCount[cc.source] || 0);
+        var eff = info[cc.id].score - pen;
+        if(eff < 0.05) eff = 0.05;
+        /* Draw weight = effective score squared: still weighted-random
+           by score, but sharp enough for freshness to register against
+           a bank whose dates cluster. Calibration is measured, not
+           guessed (see FEED-PACKAGE-REPORT.md): with the naive penalty
+           (0.25/0.15) the 632 same-source designs floored out after
+           2-3 placements per batch and the top-40 skewed OLDER than
+           the bank despite the freshness term; PEN_TYPE/PEN_SRC keep
+           the spread pressure without crushing the newest mass. */
+        weights.push(eff * eff);
+        total += weights[ci2];
+      }
+      var r = rand() * total, pick = cand[cand.length - 1];
+      for(var wi = 0; wi < cand.length; wi++){
+        r -= weights[wi];
+        if(r <= 0){ pick = cand[wi]; break; }
+      }
+      var pinf = info[pick.id];
+      var ppen = PEN_TYPE * (typeCount[pick.type] || 0) + PEN_SRC * (srcCount[pick.source] || 0);
+      pick._dbg = { fresh: pinf.fresh, prov: pinf.prov, eng: pinf.eng, pen: ppen,
+                    fin: Math.max(0.05, pinf.score - ppen), basis: pick.date_basis || '' };
+      q.splice(q.indexOf(pick), 1);
+      out.push(pick);
+      typeCount[pick.type] = (typeCount[pick.type] || 0) + 1;
+      srcCount[pick.source] = (srcCount[pick.source] || 0) + 1;
+      placedTypes[pick.type] = 1;
+    }
+    blockIdx++;
+  }
+  return out;
+}
+function fmt(n){ return (typeof n === 'number') ? n.toFixed(2) : '0.00'; }
+function dbgEl(c){
+  var d = document.createElement('div');
+  d.className = 'kh-dbg';
+  if(c.type === 'author'){
+    d.textContent = 'author - fixed cadence, not scored';
+    return d;
+  }
+  var b = c._dbg || {};
+  d.textContent = 'score ' + fmt(b.fin) + ' = 0.35 + 2*fresh ' + fmt(b.fresh) +
+    ' [' + (c.date || '-') + '/' + (b.basis || '-') + '] + prov ' + fmt(b.prov) +
+    ' + 0.6*eng ' + fmt(b.eng) + ' - pen ' + fmt(b.pen);
+  return d;
+}
+
+/* Author spotlight insertion — the 10-post model (see header note).
+   Content arrives already rotated; spotlights are interleaved as an
+   insertion lane, never as bank cards, so no content is displaced
+   from the bank and filtered views stay pure. */
+function withAuthors(content){
+  if(!authorCards.length) return content;
+  var rand = mulberry32(dailySeed() * 7 + 13);
+  var pool = authorCards.slice();
+  for(var i = pool.length - 1; i > 0; i--){
+    var j = Math.floor(rand() * (i + 1));
+    var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+  }
+  var out = [], ai = 0, k = 0;
+  while(k < content.length){
+    var batchA = content.slice(k, k + 10);
+    out.push.apply(out, batchA); k += batchA.length;
+    if(k >= content.length) break;
+    var batchB = content.slice(k, k + 9); k += batchB.length;
+    out.push.apply(out, batchB.slice(0, 5));
+    if(ai < pool.length) out.push(pool[ai++]);
+    out.push.apply(out, batchB.slice(5));
+  }
+  return out;
+}
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+function showToast(msg){
+  var t = document.getElementById('kh-toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add('kh-show');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('kh-show'); }, 2400);
+}
+function shareCard(c, btn){
+  recordEngage(c.id, 's');
+  var text = c.headline || '';
+  var url = 'https://mtcstw.com/';
+  if(navigator.share){
+    navigator.share({ title:'The Propaganda Factory', text:text, url:url })
+      .catch(function(){});
+    return;
+  }
+  function done(){ showToast('Copied — share it anywhere'); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text + '\n\n' + url).then(done, function(){ showToast(text); });
+  } else { showToast(text); }
+}
+function cardEl(c){
+  if(c.type === 'author'){
+    var ael = document.createElement('article');
+    ael.className = 'kh-card kh-author-card';
+    ael.innerHTML =
+      '<div class="kh-badge">' + esc(LABELS.author) + '</div>' +
+      '<div class="kh-q">' + esc(c.headline) + '</div>' +
+      (c.beat ? '<div class="kh-author-beat">' + esc(c.beat) + '</div>' : '') +
+      (c.image
+        ? '<img class="kh-card-img" src="' + esc(c.image) + '" alt="' + esc(c.headline) + '" loading="lazy" decoding="async">'
+        : '') +
+      '<div class="kh-card-meta"><span class="kh-src">' + esc(c.meta_line || '') + '</span>' +
+      '<a class="kh-author-cta" href="' + esc(c.link || '/') + '">VIEW PORTFOLIO \u2192</a></div>';
+    ael.addEventListener('click', function(ev){
+      if(ev.target && ev.target.closest && ev.target.closest('a')) return;
+      if(c.link) window.location.href = c.link;
+    });
+    if(DEBUG_FEED) ael.appendChild(dbgEl(c));
+    return ael;
+  }
+  /* Network post card (SLR aggregation, display-only): creator identity
+     up front, the post title links OUT to the original post, and a
+     VIEW PORTFOLIO action pulls the reader IN to the creator's page
+     on mtcstw.com. No re-hosted media; the avatar is the creator's
+     self-hosted roster photo. */
+  if(c.provenance === 'slr-network'){
+    var nel = document.createElement('article');
+    nel.className = 'kh-card kh-net-card';
+    nel.innerHTML =
+      '<div class="kh-badge">FROM THE NETWORK</div>' +
+      '<div class="kh-net-head">' +
+        '<img class="kh-net-avatar" src="' + esc(c.avatar) + '" alt="' + esc(c.creator_name) + '" loading="lazy" decoding="async">' +
+        '<div><div class="kh-net-name">' + esc(c.creator_name) + '</div>' +
+        '<div class="kh-net-plat">' + esc(c.platform) + '</div></div>' +
+      '</div>' +
+      '<div class="kh-q"><a class="kh-net-title" href="' + esc(c.link) + '" target="_blank" rel="noopener">' + esc(c.headline) + '</a></div>' +
+      '<div class="kh-card-meta"><span class="kh-src">' + esc(c.date || '') + '</span>' +
+      '<a class="kh-author-cta" href="' + esc(c.portfolio) + '">VIEW PORTFOLIO \u2192</a></div>';
+    nel.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ recordEngage(c.id, 't'); });
+    });
+    if(DEBUG_FEED) nel.appendChild(dbgEl(c));
+    return nel;
+  }
+  var el = document.createElement('article');
+  el.className = 'kh-card';
+  var label = LABELS[c.type] || String(c.type || '').toUpperCase();
+  var meta = [c.date, c.source].filter(Boolean).join(' · ');
+  el.innerHTML =
+    '<div class="kh-badge">' + esc(label) + '</div>' +
+    '<div class="kh-q">' + esc(c.headline) + '</div>' +
+    (c.image
+      ? '<img class="kh-card-img" src="' + esc(c.image) + '" alt="' + esc(c.headline) + '"' +
+        ' loading="lazy" decoding="async"' +
+        (c.width ? ' width="' + esc(c.width) + '"' : '') +
+        (c.height ? ' height="' + esc(c.height) + '"' : '') + '>'
+      : '') +
+    '<div class="kh-card-meta"><span class="kh-src">' + esc(meta) + '</span>' +
+    '<button class="kh-share-btn" type="button">SHARE \u2192</button></div>';
+  var btn = el.querySelector('.kh-share-btn');
+  if(btn) btn.addEventListener('click', function(){ shareCard(c, btn); });
+  el.addEventListener('click', function(ev){
+    if(ev.target && ev.target.closest && ev.target.closest('button, a')) return;
+    recordEngage(c.id, 't');
+  });
+  if(DEBUG_FEED) el.appendChild(dbgEl(c));
+  return el;
+}
+function skeletons(n){
+  var out = [];
+  for(var i = 0; i < n; i++){
+    var s = document.createElement('div');
+    s.className = 'kh-card kh-skeleton';
+    s.innerHTML = '<div class="kh-shimmer" style="width:38%"></div>' +
+      '<div class="kh-shimmer" style="width:92%"></div>' +
+      '<div class="kh-shimmer" style="width:64%"></div>';
+    out.push(s);
+  }
+  return out;
+}
+function endEl(){
+  var end = document.createElement('div');
+  end.className = 'kh-feed-end';
+  end.innerHTML = "You're caught up — that's the whole bank for today.<br>" +
+    '<span>The order reshuffles daily and fresh posts rotate in from the bank. ' +
+    'Billionaire-quality propaganda, free for the people.</span>';
+  return end;
+}
+function renderMore(){
+  if(shown >= view.length) return;
+  var next = view.slice(shown, shown + BATCH);
+  next.forEach(function(c){ feedEl.appendChild(cardEl(c)); });
+  markSeen(next.filter(function(c){ return c.type !== 'author'; }).map(function(c){ return c.id; }));
+  shown += next.length;
+  var old = feedEl.querySelector('.kh-feed-end');
+  if(old) old.remove();
+  if(shown >= view.length) feedEl.appendChild(endEl());
+}
+function resetFeed(){
+  feedEl.innerHTML = '';
+  shown = 0;
+  renderMore();
+  if(!view.length){
+    var empty = document.createElement('div');
+    empty.className = 'kh-feed-end';
+    empty.textContent = 'Nothing in this slice of the vault yet.';
+    feedEl.appendChild(empty);
+  }
+}
+function failCard(){
+  feedEl.innerHTML = '';
+  var el = document.createElement('article');
+  el.className = 'kh-card';
+  el.innerHTML = '<div class="kh-q">The feed couldn\u2019t load — refresh to try again.</div>';
+  feedEl.appendChild(el);
+}
+
+/* Filter chips: client-side over the loaded bundle only. */
+if(tabsEl){
+  tabsEl.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('[data-filter]') : null;
+    if(!btn) return;
+    var f = btn.getAttribute('data-filter');
+    tabsEl.querySelectorAll('.kh-tab').forEach(function(t){
+      t.classList.toggle('kh-active', t === btn);
+    });
+    view = (f === 'all')
+      ? withAuthors(assemble(allCards, [10, 9]))
+      : assemble(allCards.filter(function(c){ return c.type === f; }), null);
+    resetFeed();
+  });
+}
+
+/* Batched rendering: first 10 on load, then 10 per sentinel hit. */
+if('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting) renderMore(); });
+  }, { rootMargin:'600px 0px' });
+  io.observe(sentinel);
+}
+
+skeletons(2).forEach(function(s){ feedEl.appendChild(s); });
+fetch('/feed/ugc-feed.json', { cache:'no-store' })
+  .then(function(r){ if(!r.ok) throw new Error('bundle ' + r.status); return r.json(); })
+  .then(function(bundle){
+    var rawCards = (bundle && bundle.cards) || [];
+    authorCards = rawCards.filter(function(c){ return c.type === 'author'; });
+    allCards = rawCards.filter(function(c){ return c.type !== 'author'; });
+    view = withAuthors(assemble(allCards, [10, 9]));
+    feedEl.innerHTML = '';
+    if(!allCards.length){ failCard(); return; }
+    resetFeed();
+  })
+  .catch(function(){ failCard(); });
+})();
+</script>
+<nav class="pf-bnav" aria-label="Main navigation">
+<a href="/" data-p="/"><span class="bnav-ic">&#x1F3E0;</span>FEED</a>
+<a href="/model/" data-p="/model/"><span class="bnav-ic">&#x2692;</span>MODEL</a>
+<a href="/create/" data-p="/create/"><span class="bnav-ic">&#x1F3A8;</span>CREATE</a>
+<a href="/cells/" data-p="/cells/"><span class="bnav-ic">&#x1F465;</span>CELLS</a>
+<a href="/karl/" data-p="/karl/"><span class="bnav-ic">&#x1F9E0;</span>KARL</a>
+</nav>
+<script>
+(function(){try{var p=location.pathname;var ls=document.querySelectorAll('.pf-bnav a');for(var i=0;i<ls.length;i++){var d=ls[i].getAttribute('data-p');if(p===d||(d!=='/'&&p.indexOf(d)===0)){ls[i].classList.add('on');break;}}}catch(e){}})();
+</script>
+<!-- PF_FIRSTCLAIM_V1 -->
+<style>
+#pf-fc-toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(20px);z-index:99999;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:92vw}
+#pf-fc-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#pf-fc-card{background:var(--pf-bg);border:2px solid #e8b400;border-radius:14px;padding:14px 18px;text-align:center;box-shadow:0 8px 40px rgba(232,180,0,.35)}
+#pf-fc-emoji{font-size:34px;line-height:1}
+#pf-fc-title{color:#e8b400;font-weight:800;letter-spacing:2px;font-size:15px;margin-top:6px}
+#pf-fc-label{color:var(--pf-text);font-size:13px;margin-top:4px}
+#pf-fc-xp{color:var(--pf-accent-ink);font-weight:800;font-size:18px;margin-top:6px}
+</style>
+<div id="pf-fc-toast" aria-live="polite"><div id="pf-fc-card">
+<div id="pf-fc-emoji">🥇</div><div id="pf-fc-title">FIRST CLAIM!</div>
+<div id="pf-fc-label"></div><div id="pf-fc-xp"></div>
+</div></div>
+<script>
+(function(){
+if(window.__pfFcV1)return;window.__pfFcV1=1;
+function showToast(emoji,title,label,xp){
+  try{
+    var t=document.getElementById('pf-fc-toast');if(!t)return;
+    document.getElementById('pf-fc-emoji').textContent=emoji;
+    document.getElementById('pf-fc-title').textContent=title;
+    document.getElementById('pf-fc-label').textContent=label||'';
+    document.getElementById('pf-fc-xp').textContent=xp?('+'+xp+' XP'):'';
+    t.classList.add('show');
+    setTimeout(function(){t.classList.remove('show');},4200);
+  }catch(e){}
+}
+function scan(obj){
+  if(!obj||typeof obj!=='object')return;
+  try{
+    if(obj.first_claim&&obj.first_claim.bonus_xp){
+      showToast('🥇','FIRST CLAIM!',obj.first_claim.label||'Pioneer bonus',obj.first_claim.bonus_xp);
+    }
+    if(obj.first_up&&obj.first_up.bonus_xp){
+      var s=obj.first_up.streak>1?(' Day '+obj.first_up.streak+' streak!'):'';
+      showToast('🌅','FIRST UP!','You\u2019re the first one here today.'+s,obj.first_up.bonus_xp);
+    }
+  }catch(e){}
+  for(var k in obj){if(obj.hasOwnProperty(k))scan(obj[k]);}
+}
+/* Wrap fetch: inspect JSON POST responses for first_claim / first_up. */
+try{
+  var _fetch=window.fetch;
+  window.fetch=function(url,opts){
+    return _fetch.apply(this,arguments).then(function(res){
+      try{
+        var ct=res.headers.get('content-type')||'';
+        if(ct.indexOf('json')>=0){
+          res.clone().json().then(scan).catch(function(){});
+        }
+      }catch(e){}
+      return res;
+    });
+  };
+}catch(e){}
+/* FIRST UP: claim on app open (once per page load) for users with a callsign. */
+try{
+  var cs=null;
+  try{cs=localStorage.getItem('pf_callsign')||localStorage.getItem('callsign');}catch(e){}
+  var dev=null;
+  try{dev=localStorage.getItem('pf_device')||'';}catch(e2){}
+  if(cs){
+    var apiBase='';
+    try{
+      var m=document.querySelector('meta[name="pf-api"]');
+      if(m)apiBase=m.getAttribute('content')||'';
+    }catch(e3){}
+    if(!apiBase)apiBase='https://pf-api.mtcstw.workers.dev';
+    _fetch(apiBase+'/?action=firstup_claim',{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'firstup_claim',callsign:cs,device:dev})})
+      .then(function(r){return r.json();}).then(function(j){
+        if(j&&j.first_up)scan(j);
+      }).catch(function(){});
+  }
+}catch(e4){}
+})();
+</script>
+<!-- /PF_FIRSTCLAIM_V1 -->
+
+</body>
+</html>

@@ -37,7 +37,7 @@
   window.pfTradesDone = true;
 
   var BACKEND = window.PF_BACKEND_URL;
-  var HOLD_MSG = 'AWAITING PUBLIC DATA — Trade disclosures are being wired up. This card goes live the moment the feed connects.';
+  var HOLD_MSG = 'AWAITING PUBLIC DATA — No trade disclosures are available for this card yet.';
   var EMPTY_MSG = 'NO PUBLIC RECORDS FOUND — Searched House/Senate financial disclosures. Nothing filed under this name.';
 
   function esc(s) {

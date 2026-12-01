@@ -514,8 +514,7 @@
         return;
       }
     } catch (e3) {}
-    toast('Citation bundle copied. The Content Bank submit UI is not on this ' +
-      'page yet — paste the bundle when it lands.');
+    toast('Citation bundle copied. Open the Content Bank to submit it.');
   }
 
   /* ============ POLITICAL MODE (weave #2) ============

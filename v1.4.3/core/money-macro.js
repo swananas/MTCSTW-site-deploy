@@ -28,10 +28,9 @@
   if (window.pfMacroDone) return;
   window.pfMacroDone = true;
 
-  var EMPTY_HEAD = 'OFFICIAL DATA CONNECTING';
-  var EMPTY_BODY = 'The macro dashboard is being wired to live FRED figures. ' +
-    'Nothing here is estimated or seeded — the 16 series cards appear the ' +
-    'moment the official feed is connected.';
+  var EMPTY_HEAD = 'OFFICIAL DATA UNAVAILABLE';
+  var EMPTY_BODY = 'Official figures are temporarily unavailable. ' +
+    'Nothing here is estimated or seeded — check back soon.';
   var WAITING_HEAD = 'FEED CONNECTED \u2014 FIRST REFRESH PENDING';
   var WAITING_BODY = 'The official feed is connected and the first data ' +
     'refresh is still on its way. Nothing here is estimated or seeded.';

@@ -157,7 +157,7 @@
     }
     return '<div class="pf-wrnum-match"><h5>THIS WEEK\u2019S STACK</h5><p>' + line + '</p>' +
       '<div class="pf-wrnum-dept">CURATED BY THE ' + esc(pick.department.toUpperCase()) +
-      ' · ROTATES WEEKLY · EMAIL WIRING PARKED</div></div>';
+      ' · ROTATES WEEKLY</div></div>';
   }
 
   function render(container, j, sahmJ) {
@@ -178,8 +178,8 @@
 
     var inner;
     if (!live || !cards.length) {
-      inner = '<div class="pf-fred-empty"><h4>OFFICIAL DATA CONNECTING</h4>' +
-        '<p>' + esc((j && j.note) || 'The week in numbers appears when the official feed connects.') + '</p></div>';
+      inner = '<div class="pf-fred-empty"><h4>OFFICIAL DATA UNAVAILABLE</h4>' +
+        '<p>' + esc((j && j.note) || 'The week in numbers is temporarily unavailable.') + '</p></div>';
     } else {
       inner = cards.map(function (c) { return sentence(F, c, c.series_id === 'UNRATE' ? sahm : null); }).join('') +
         matchupHtml(F, pick, cards);

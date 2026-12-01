@@ -162,8 +162,8 @@
 
     var inner;
     if (!live || !cards.length) {
-      inner = '<div class="pf-fred-empty"><h4>OFFICIAL DATA CONNECTING</h4>' +
-        '<p>' + esc((j && j.note) || 'The morning numbers appear when the official feed connects.') + '</p></div>';
+      inner = '<div class="pf-fred-empty"><h4>OFFICIAL DATA UNAVAILABLE</h4>' +
+        '<p>' + esc((j && j.note) || 'The morning numbers are temporarily unavailable.') + '</p></div>';
     } else {
       inner = '';
       if (!dailyFresh) {

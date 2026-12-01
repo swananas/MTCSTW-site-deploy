@@ -11,9 +11,7 @@
    no XP-adjacent mechanics, no staking/betting on figures.
    DESCRIPTIVE ONLY: the badge is arithmetic ("paychecks grew Xpp faster /
    slower than prices over the last 12 months"), never a verdict and never
-   a forecast. No "what this means" commentary — News Desk owns labels/copy.
-   copy_review: 'pending' — badge wording + axis labels are drafts for News
-   Desk's label review (their sign-off flips this to 'approved'); the
+   a forecast. No "what this means" commentary. The
    shipped copy stays live behind the pending flag like A3's S-28.
    HONESTY: SA/NSA chips on both legs; source stamps (both series + vintage
    dates); FRED click-throughs are http(s)-only (safeUrl); stale figures are
@@ -111,7 +109,7 @@
     document.head.appendChild(st);
   }
 
-  var EMPTY_HEAD = 'OFFICIAL DATA CONNECTING';
+  var EMPTY_HEAD = 'OFFICIAL DATA UNAVAILABLE';
   function emptyHTML(head, body) {
     return '<div class="pf-wgc"><div class="pf-wgc-empty"><h4>' + esc(head) +
       '</h4><p>' + esc(body) + '</p></div></div>';
@@ -184,8 +182,7 @@
 
   function signPP(x) { return x > 0 ? '+' : (x < 0 ? '−' : ''); }
 
-  /* Badge wording — NEWS DESK LABEL REVIEW PENDING (copy_review:'pending').
-     Draft: arithmetic only, no verdict, no forecast. */
+  /* Badge wording: arithmetic only, no verdict, no forecast. */
   function badgeHTML(gap) {
     var txt, sub;
     if (gap === 0) {
@@ -221,7 +218,7 @@
       }
       if (!j.fred_live) {
         root.innerHTML = emptyHTML(EMPTY_HEAD, j.note ||
-          'The official feed is being wired to live FRED figures. Nothing here is estimated or seeded.');
+          'Official figures are temporarily unavailable. Nothing here is estimated or seeded.');
         return;
       }
       if (j.stale) {
